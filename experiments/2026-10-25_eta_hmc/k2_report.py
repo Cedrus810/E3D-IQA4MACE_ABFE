@@ -3,7 +3,8 @@
     A_i^H = int <d_i>_eta deta,   R = int <q>_eta deta,   a^TI = int <dU>_eta deta = sum_i A_i^H + R
     eps_eta = a^BAR - (sum_i A_i^H + R)      (numerical; kept separate from the structural remainder R)
 R is reported on its own and never apportioned to atoms. Rows are joint per cycle (atoms and q together,
-rejected repeats included); block bootstrap resamples them jointly within each chain. Diagnostics only.
+rejected repeats included); block bootstrap resamples them jointly within each chain, and for exchange ladders
+jointly across all eta labels of one ladder (same sweep blocks; design §7.5). Diagnostics only.
 No model / OpenMM import.
 """
 
@@ -50,7 +51,13 @@ def _entry(key, x, du, acc, block_length, na, source):
             "mean_dU": float(x.sum(axis=1).mean())}
 
 
-def summarize(rows, details, target, na, etas, starts, discard, bootstrap, seed, kind):
+def moving_block_indices(n, length, rng):
+    """Row indices of one moving-block resample (same draw as atomic_report.moving_block_sample)."""
+    s = rng.integers(0, n - length + 1, size=int(np.ceil(n / length)))
+    return np.concatenate([np.arange(a, a + length) for a in s])[:n]
+
+
+def summarize(rows, details, target, na, etas, starts, discard, bootstrap, seed, kind, joint=False):
     missing = [(e, s) for e in etas for s in starts if (e, s) not in rows]
     base = {"kind": kind, "target": target,
             "expected_etas": etas, "expected_starts": starts, "complete": not missing, "missing": missing,
@@ -75,9 +82,15 @@ def summarize(rows, details, target, na, etas, starts, discard, bootstrap, seed,
     if bootstrap:
         rng = np.random.default_rng(seed)
         lengths = {(r["eta"], r["start"]): r["block_length"] for r in details}
+        if joint:      # one exchange ladder = one time series: every label uses the same sweep blocks
+            joint_len = {s: max(lengths[e, s] for e in etas) for s in starts}
         cc, bb = [], []
         for _ in range(bootstrap):
-            res = {e: [moving_block_sample(rows[e, s], lengths[e, s], rng) for s in starts] for e in etas}
+            if joint:
+                idx = {s: moving_block_indices(len(rows[etas[0], s]), joint_len[s], rng) for s in starts}
+                res = {e: [rows[e, s][idx[s]] for s in starts] for e in etas}
+            else:
+                res = {e: [moving_block_sample(rows[e, s], lengths[e, s], rng) for s in starts] for e in etas}
             c, b, _ = integrate(etas, res, kt)
             cc.append(c)
             bb.append(b)
@@ -85,7 +98,10 @@ def summarize(rows, details, target, na, etas, starts, discard, bootstrap, seed,
         q = [2.5, 50, 97.5]
         base["block_bootstrap"] = {"replicates": bootstrap, "seed": seed,
                                    "status": "empirical resampling diagnostics; not calibrated confidence intervals; "
-                                             "labels of one exchange ladder are resampled independently",
+                                             + ("all labels of one exchange ladder share the same resampled sweep "
+                                                "blocks (joint); ladders independent" if joint else
+                                                "independent chains resampled independently"),
+                                   **({"joint_block_length": joint_len} if joint else {}),
                                    "A_H_atom_quantiles": np.percentile(cc[:, :na], q, axis=0).tolist(),
                                    "R_quantiles": np.percentile(cc[:, na], q).tolist(),
                                    "a_TI_quantiles": np.percentile(cc.sum(axis=1), q).tolist(),
@@ -156,7 +172,7 @@ def report_ladders(files, discard=0.2, bootstrap=0, block_length=None, seed=0):
         raise ValueError("no K2 ladder files")
     _check_grid(etas, starts, discard, bootstrap)
     out = summarize(rows, details, target, na, etas, starts, discard, bootstrap, seed,
-                    "K2 exchange-ladder label views; not molecular convergence acceptance")
+                    "K2 exchange-ladder label views; not molecular convergence acceptance", joint=True)
     out["exchange_acceptance"] = {}
     for f in files:
         meta, z = read_ladder(f)

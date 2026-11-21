@@ -1,0 +1,422 @@
+{
+ "p1_L20": {
+  "acceptance": 0.115,
+  "longest_reject_run": 37,
+  "accepted_calls": 23,
+  "prop_dH_mean": 0.8330772675717526,
+  "prop_ddU_mean": 13.200931924387612,
+  "prop_ddU_sd": 8.417961841823711,
+  "dU_first": -55.74376471255478,
+  "dU_mean_1_50": -56.58517811716416,
+  "dU_mean_151_200": -61.63018679446616,
+  "dU_last": -59.93054891828024,
+  "per_call_water_O_disp_nm": 0.0025778710775080675,
+  "per_call_dipole_deg": 2.3357522543750178,
+  "per_call_omega_changes": 0.2814070351758794,
+  "per_call_lig_centre_nm": 0.001795745585508577,
+  "water_O_disp_lag10_nm": 0.016086799988452055,
+  "water_O_net_S1_S200_nm": 0.06930415754148295,
+  "lig_centre_net_S1_S200_nm": 0.03689363354558331,
+  "coord_O_N_HbO_mean": [
+   4.98,
+   3.075,
+   2.415
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    6,
+    2,
+    3
+   ],
+   [
+    5,
+    3,
+    2
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.08542713567839195,
+   0.09547738693467336,
+   0.04522613065326633
+  ],
+  "calls_with_any_coord_change": 21
+ },
+ "p1_L5": {
+  "acceptance": 0.01,
+  "longest_reject_run": 191,
+  "accepted_calls": 2,
+  "prop_dH_mean": -0.1890888462748444,
+  "prop_ddU_mean": 20.502989408908775,
+  "prop_ddU_sd": 6.486659425921222,
+  "dU_first": -55.743764719575,
+  "dU_mean_1_50": -64.65577777873062,
+  "dU_mean_151_200": -66.40604831821946,
+  "dU_last": -66.40604831821946,
+  "per_call_water_O_disp_nm": 6.072902963546557e-05,
+  "per_call_dipole_deg": 0.10505742797379503,
+  "per_call_omega_changes": 0.005025125628140704,
+  "per_call_lig_centre_nm": 5.735241593490467e-05,
+  "water_O_disp_lag10_nm": 0.0003369917810965343,
+  "water_O_net_S1_S200_nm": 0.00822186285874407,
+  "lig_centre_net_S1_S200_nm": 0.007279129229717193,
+  "coord_O_N_HbO_mean": [
+   6.0,
+   2.0,
+   3.955
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    6,
+    2,
+    3
+   ],
+   [
+    6,
+    2,
+    4
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.01507537688442211
+  ],
+  "calls_with_any_coord_change": 2
+ },
+ "p2_L20": {
+  "acceptance": 0.0,
+  "longest_reject_run": 200,
+  "accepted_calls": 0,
+  "prop_dH_mean": 3.1303316668909975,
+  "prop_ddU_mean": 21.307919459133025,
+  "prop_ddU_sd": 8.332728650655929,
+  "dU_first": -81.40429095444881,
+  "dU_mean_1_50": -81.40429095444881,
+  "dU_mean_151_200": -81.40429095444881,
+  "dU_last": -81.40429095444881,
+  "per_call_water_O_disp_nm": 0.0,
+  "per_call_dipole_deg": 3.5522308874237774e-07,
+  "per_call_omega_changes": 0.0,
+  "per_call_lig_centre_nm": 0.0,
+  "water_O_disp_lag10_nm": 0.0,
+  "water_O_net_S1_S200_nm": 0.0,
+  "lig_centre_net_S1_S200_nm": 0.0,
+  "coord_O_N_HbO_mean": [
+   4.0,
+   4.0,
+   2.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    4,
+    4,
+    2
+   ],
+   [
+    4,
+    4,
+    2
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "calls_with_any_coord_change": 0
+ },
+ "p2_L5": {
+  "acceptance": 0.0,
+  "longest_reject_run": 200,
+  "accepted_calls": 0,
+  "prop_dH_mean": 2.5245130782396883,
+  "prop_ddU_mean": 44.64233313229969,
+  "prop_ddU_sd": 5.8527798685897565,
+  "dU_first": -81.40429094883262,
+  "dU_mean_1_50": -81.40429094883262,
+  "dU_mean_151_200": -81.40429094883262,
+  "dU_last": -81.40429094883262,
+  "per_call_water_O_disp_nm": 0.0,
+  "per_call_dipole_deg": 3.5522308874237774e-07,
+  "per_call_omega_changes": 0.0,
+  "per_call_lig_centre_nm": 0.0,
+  "water_O_disp_lag10_nm": 0.0,
+  "water_O_net_S1_S200_nm": 0.0,
+  "lig_centre_net_S1_S200_nm": 0.0,
+  "coord_O_N_HbO_mean": [
+   4.0,
+   4.0,
+   2.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    4,
+    4,
+    2
+   ],
+   [
+    4,
+    4,
+    2
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "calls_with_any_coord_change": 0
+ },
+ "p3_L20": {
+  "acceptance": 0.035,
+  "longest_reject_run": 97,
+  "accepted_calls": 7,
+  "prop_dH_mean": 0.14628694937897307,
+  "prop_ddU_mean": 17.13877793462156,
+  "prop_ddU_sd": 6.732789324385544,
+  "dU_first": -64.9702179539413,
+  "dU_mean_1_50": -69.80902870241836,
+  "dU_mean_151_200": -61.2107710113294,
+  "dU_last": -61.2107710113294,
+  "per_call_water_O_disp_nm": 0.0007571613009069786,
+  "per_call_dipole_deg": 0.782614341173484,
+  "per_call_omega_changes": 0.11055276381909548,
+  "per_call_lig_centre_nm": 0.0005612668653698637,
+  "water_O_disp_lag10_nm": 0.007284592359671329,
+  "water_O_net_S1_S200_nm": 0.042783211900401824,
+  "lig_centre_net_S1_S200_nm": 0.031453113446984614,
+  "coord_O_N_HbO_mean": [
+   2.785,
+   3.62,
+   2.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    2,
+    3,
+    2
+   ],
+   [
+    3,
+    4,
+    2
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.01507537688442211,
+   0.02512562814070352,
+   0.0
+  ],
+  "calls_with_any_coord_change": 6
+ },
+ "p3_L5": {
+  "acceptance": 0.0,
+  "longest_reject_run": 200,
+  "accepted_calls": 0,
+  "prop_dH_mean": 0.8915937402884083,
+  "prop_ddU_mean": 18.629231569360027,
+  "prop_ddU_sd": 4.857504991287397,
+  "dU_first": -64.9702179567494,
+  "dU_mean_1_50": -64.97021795674938,
+  "dU_mean_151_200": -64.97021795674938,
+  "dU_last": -64.9702179567494,
+  "per_call_water_O_disp_nm": 0.0,
+  "per_call_dipole_deg": 2.0197598711431616e-07,
+  "per_call_omega_changes": 0.0,
+  "per_call_lig_centre_nm": 0.0,
+  "water_O_disp_lag10_nm": 0.0,
+  "water_O_net_S1_S200_nm": 0.0,
+  "lig_centre_net_S1_S200_nm": 0.0,
+  "coord_O_N_HbO_mean": [
+   2.0,
+   3.0,
+   2.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    2,
+    3,
+    2
+   ],
+   [
+    2,
+    3,
+    2
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "calls_with_any_coord_change": 0
+ },
+ "p4_L20": {
+  "acceptance": 0.0,
+  "longest_reject_run": 200,
+  "accepted_calls": 0,
+  "prop_dH_mean": 0.43032001302935896,
+  "prop_ddU_mean": 28.764926549290607,
+  "prop_ddU_sd": 8.520028329453705,
+  "dU_first": -78.69351844134238,
+  "dU_mean_1_50": -78.69351844134236,
+  "dU_mean_151_200": -78.69351844134236,
+  "dU_last": -78.69351844134238,
+  "per_call_water_O_disp_nm": 0.0,
+  "per_call_dipole_deg": 3.9809259825649993e-07,
+  "per_call_omega_changes": 0.0,
+  "per_call_lig_centre_nm": 0.0,
+  "water_O_disp_lag10_nm": 0.0,
+  "water_O_net_S1_S200_nm": 0.0,
+  "lig_centre_net_S1_S200_nm": 0.0,
+  "coord_O_N_HbO_mean": [
+   6.0,
+   4.0,
+   4.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    6,
+    4,
+    4
+   ],
+   [
+    6,
+    4,
+    4
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "calls_with_any_coord_change": 0
+ },
+ "p4_L5": {
+  "acceptance": 0.0,
+  "longest_reject_run": 200,
+  "accepted_calls": 0,
+  "prop_dH_mean": 0.783905879882368,
+  "prop_ddU_mean": 36.87407035247822,
+  "prop_ddU_sd": 4.248991113242674,
+  "dU_first": -78.6935184455545,
+  "dU_mean_1_50": -78.6935184455545,
+  "dU_mean_151_200": -78.6935184455545,
+  "dU_last": -78.6935184455545,
+  "per_call_water_O_disp_nm": 0.0,
+  "per_call_dipole_deg": 3.9809259825649993e-07,
+  "per_call_omega_changes": 0.0,
+  "per_call_lig_centre_nm": 0.0,
+  "water_O_disp_lag10_nm": 0.0,
+  "water_O_net_S1_S200_nm": 0.0,
+  "lig_centre_net_S1_S200_nm": 0.0,
+  "coord_O_N_HbO_mean": [
+   6.0,
+   4.0,
+   4.0
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    6,
+    4,
+    4
+   ],
+   [
+    6,
+    4,
+    4
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "calls_with_any_coord_change": 0
+ },
+ "mean_L20": {
+  "acceptance": 0.037500000000000006,
+  "longest_reject_run": 133.5,
+  "accepted_calls": 7.5,
+  "prop_dH_mean": 1.1350039742177704,
+  "prop_ddU_mean": 20.1031389668582,
+  "prop_ddU_sd": 8.000877036579723,
+  "dU_first": -70.20294801557182,
+  "dU_mean_1_50": -71.62300405384342,
+  "dU_mean_151_200": -70.73469180039669,
+  "dU_last": -70.3097823313502,
+  "per_call_water_O_disp_nm": 0.0008337580946037615,
+  "per_call_dipole_deg": 0.7795918372160472,
+  "per_call_omega_changes": 0.09798994974874373,
+  "per_call_lig_centre_nm": 0.0005892531127196102,
+  "water_O_disp_lag10_nm": 0.0058428480870308455,
+  "water_O_net_S1_S200_nm": 0.028021842360471193,
+  "lig_centre_net_S1_S200_nm": 0.017086686748141983,
+  "coord_O_N_HbO_mean": [
+   4.44125,
+   3.67375,
+   2.60375
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    4.5,
+    3.25,
+    2.75
+   ],
+   [
+    4.5,
+    3.75,
+    2.5
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.025125628140703515,
+   0.03015075376884422,
+   0.011306532663316583
+  ],
+  "calls_with_any_coord_change": 6.75
+ },
+ "mean_L5": {
+  "acceptance": 0.0025,
+  "longest_reject_run": 197.75,
+  "accepted_calls": 0.5,
+  "prop_dH_mean": 1.002730963033905,
+  "prop_ddU_mean": 30.162156115761675,
+  "prop_ddU_sd": 5.361483849760262,
+  "dU_first": -70.20294801767787,
+  "dU_mean_1_50": -72.43095128246678,
+  "dU_mean_151_200": -72.86851891733899,
+  "dU_last": -72.868518917339,
+  "per_call_water_O_disp_nm": 1.5182257408866393e-05,
+  "per_call_dipole_deg": 0.026264595816367284,
+  "per_call_omega_changes": 0.001256281407035176,
+  "per_call_lig_centre_nm": 1.4338103983726168e-05,
+  "water_O_disp_lag10_nm": 8.424794527413358e-05,
+  "water_O_net_S1_S200_nm": 0.0020554657146860176,
+  "lig_centre_net_S1_S200_nm": 0.0018197823074292982,
+  "coord_O_N_HbO_mean": [
+   4.5,
+   3.25,
+   2.98875
+  ],
+  "coord_O_N_HbO_first_last": [
+   [
+    4.5,
+    3.25,
+    2.75
+   ],
+   [
+    4.5,
+    3.25,
+    3.0
+   ]
+  ],
+  "per_call_abs_dcoord_O_N_HbO": [
+   0.0,
+   0.0,
+   0.0037688442211055275
+  ],
+  "calls_with_any_coord_change": 0.5
+ }
+}

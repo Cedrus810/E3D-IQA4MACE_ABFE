@@ -19,7 +19,8 @@ from test_k2_records import AnalyticK2, contract, toy_context
 ETAS = [0.0, 0.5, 1.0]
 
 
-def run_toy_ladder(out, kernel=eh.hmc, exchange=True, sweeps=20, device=None, label="a", seed=19, m_up=1):
+def run_toy_ladder(out, kernel=eh.hmc, exchange=True, sweeps=20, device=None, label="a", seed=19, m_up=1,
+                   extend_from=None):
     K = len(ETAS)
     ctxs, igs = zip(*[toy_context() for _ in range(K)])
     for w, ig in enumerate(igs):
@@ -39,7 +40,7 @@ def run_toy_ladder(out, kernel=eh.hmc, exchange=True, sweeps=20, device=None, la
         with contextlib.redirect_stdout(io.StringIO()):
             meta = kx.run_ladder(list(ctxs), list(igs), energy, rngs, np.random.default_rng(99 + seed), x0s, ETAS,
                                  sweeps, out, c, kernel, eh.KT, exchange=exchange, checkpoint_every=7, coords_every=3,
-                                 device=device, eta0_mm_updates=m_up)
+                                 device=device, eta0_mm_updates=m_up, extend_from=extend_from)
         return meta, energy.calls
     finally:
         del ctxs, igs
@@ -141,6 +142,33 @@ class TestK2Ladder(unittest.TestCase):
             self.assertTrue(np.isnan(z["dH"][e0]).all() and np.isfinite(z["dH"][~e0]).all())
 
 
+class TestK2Extend(unittest.TestCase):
+    def test_extend_same_and_other_device(self):
+        with tempfile.TemporaryDirectory() as td:
+            full, short = Path(td) / "full.npz", Path(td) / "short.npz"
+            run_toy_ladder(full, sweeps=20, device="gpuA", m_up=3)
+            run_toy_ladder(short, sweeps=14, device="gpuA", m_up=3)
+            before = short.read_bytes()
+            same = Path(td) / "same.npz"
+            _, calls = run_toy_ladder(same, sweeps=20, device="gpuA", m_up=3, extend_from=short)
+            self.assertEqual(calls, 3 + 3 * 6)              # one restart check per walker + 6 sweeps
+            self.assertEqual(short.read_bytes(), before)    # source untouched
+            m, b = kx.read_ladder(same)
+            _, a = kx.read_ladder(full)
+            self.assertEqual(m["extended_from"], {"file": "short.npz", "sweeps": 14})
+            self.assertEqual(m["continuations"], [])
+            for k in ("dU", "q", "d_atom", "perm", "ex_acc", "mm_sub_dH", "label_q"):
+                np.testing.assert_array_equal(a[k], b[k], err_msg=k)   # exact replay on the same GPU model
+            other = Path(td) / "other.npz"
+            run_toy_ladder(other, sweeps=20, device="gpuB", m_up=3, extend_from=short)
+            m, c = kx.read_ladder(other)
+            self.assertEqual(m["continuations"], [{"after_sweep": 14, "mode": "positions",
+                                                   "checkpoint_device": "gpuA", "device": "gpuB"}])
+            np.testing.assert_array_equal(c["dU"][:14], a["dU"][:14])
+            with self.assertRaisesRegex(ValueError, "fewer sweeps"):
+                run_toy_ladder(Path(td) / "bad.npz", sweeps=14, device="gpuA", m_up=3, extend_from=short)
+
+
 class TestK2LadderReport(unittest.TestCase):
     def test_label_view_integration(self):
         with tempfile.TemporaryDirectory() as td:
@@ -163,6 +191,45 @@ class TestK2LadderReport(unittest.TestCase):
             self.assertAlmostEqual(r["R_TI"], expected[2], places=12)
             self.assertAlmostEqual(r["atom_plus_R_minus_scalar_TI"], 0.0, places=10)
             self.assertEqual(set(r["exchange_acceptance"]), {"a", "b"})
+
+    def test_bootstrap_joint_across_labels(self):
+        """Every label of one ladder is resampled with the same sweep blocks (design §7.5)."""
+        import k2_report
+        np.testing.assert_array_equal(  # the index form draws exactly what moving_block_sample draws
+            k2_report.moving_block_indices(23, 4, np.random.default_rng(3)),
+            k2_report.moving_block_sample(np.arange(23), 4, np.random.default_rng(3)))
+        with tempfile.TemporaryDirectory() as td:
+            files, orig_rows = [], []
+            for i, lab in enumerate(("a", "b")):
+                p = Path(td) / f"{lab}.npz"
+                run_toy_ladder(p, sweeps=40, label=lab, seed=5 + 10 * i)
+                files.append(p)
+                _, z = kx.read_ladder(p)
+                orig_rows.append([np.c_[z["label_d_atom"][10:, k], z["label_q"][10:, k]] for k in range(len(ETAS))])
+            draws, seen = [], []
+            o_idx, o_int = k2_report.moving_block_indices, k2_report.integrate
+
+            def idx_spy(n, length, rng):
+                draws.append(o_idx(n, length, rng))
+                return draws[-1]
+
+            def int_spy(etas, chains, kt):
+                seen.append({e: [c.copy() for c in chains[e]] for e in etas})
+                return o_int(etas, chains, kt)
+
+            k2_report.moving_block_indices, k2_report.integrate = idx_spy, int_spy
+            try:
+                r = report_ladders(files, discard=0.25, bootstrap=4, block_length=4, seed=2)
+            finally:
+                k2_report.moving_block_indices, k2_report.integrate = o_idx, o_int
+            self.assertIn("joint", r["block_bootstrap"]["status"])
+            self.assertEqual(r["block_bootstrap"]["joint_block_length"], {"a": 4, "b": 4})
+            self.assertEqual(len(draws), 4 * 2)          # one draw per ladder per replicate, not per label
+            for rep, res in enumerate(seen[-4:]):         # the bootstrap calls follow the pooled / per-start ones
+                for j in range(2):
+                    idx = draws[2 * rep + j]
+                    for k, e in enumerate(ETAS):
+                        np.testing.assert_array_equal(res[e][j], orig_rows[j][k][idx])
 
 
 if __name__ == "__main__":
